@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+bool laSoHoanThien(long long n)
+{
+    if (n <= 1)
+        return false;
+
+    long long tongUoc = 1;
+    for (long long i = 2; i <= n / i; ++i)
+    {
+        if (n % i == 0)
+        {
+            tongUoc += i;
+            if (i != n / i)
+                tongUoc += n / i;
+        }
+    }
+
+    return tongUoc == n;
+}
+
+int main()
+{
+    long long n;
+    if (!(cin >> n))
+        return 0;
+
+    if (laSoHoanThien(n))
+        cout << n << " la so hoan thien";
+    else
+        cout << n << " khong phai la so hoan thien";
+
+    return 0;
+}
